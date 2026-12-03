@@ -60,10 +60,24 @@ as the upgrade runbook.
 6. Copy `upgrade/template/upgrade-notes-template.md` to
    `upgrade/upgrade-<version>-notes.md` and fill in the header.
 
+Exception — trivial patch upgrades: skip steps 5 and 6 (no OpenSpec change,
+no notes file) when the target is an Oslo patch release (e.g. `1.15.0` →
+`1.15.1`) and a dry run (`git merge-tree --write-tree --name-only HEAD
+origin/upstream/<version>`) shows that no customized file conflicts and no
+spec needs to change. The merge commit message and the PR description then
+carry what the notes would: the conflicts and how they were resolved, the
+customized files that auto-merged and how they were verified, new Oslo
+migrations that touch customized tables, and the validation done and pending.
+If a customization conflict or a spec change turns up during the merge, stop
+and create the change and the notes before resolving it. The rest of the
+phases still apply (verification, validation, docs and tag), except the
+archive in Phase 7, step 6.
+
 Done when:
 - `origin/upstream/<version>` exists and points at the target Oslo tag
 - `feature/upgrade_<version>` exists, branched from `develop-eyeseetea`
-- the upgrade change and the notes file exist
+- the upgrade change and the notes file exist (unless the trivial patch
+  upgrade exception applies)
 
 ### Phase 2. Merge
 
@@ -153,7 +167,8 @@ Done when:
 5. Run `python3 eyeseetea-docs/scripts/check_upgrade_docs.py` and
    `openspec validate --specs`.
 6. Archive the upgrade change (`/opsx:archive`) and delete
-   `upgrade-<version>-notes.md`.
+   `upgrade-<version>-notes.md` (skip for a trivial patch upgrade: there is no
+   change or notes file; see Phase 1).
 
 Done when:
 - no unexplained difference against the new upstream remains in any

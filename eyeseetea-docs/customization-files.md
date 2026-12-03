@@ -22,10 +22,10 @@ This file is not for:
 ## Header
 
 - Upstream: `dhis2/dhis2-android-sdk`
-- Oslo version tracked: `1.15.0`
+- Oslo version tracked: `1.15.1`
 - Fork version: see `dhis2AndroidSdkVersion` in `gradle/libs.versions.toml`
 - Base branch: `develop-eyeseetea`
-- Generated on: `2026-10-21` (updated for `1.15.0` on `2026-10-22`)
+- Generated on: `2026-10-21` (updated for `1.15.0` on `2026-10-22`, for `1.15.1` on `2026-12-03`)
 
 ## Title rule
 
@@ -322,9 +322,9 @@ have no spec: each one is retired when Oslo ships its own fix. Check the
 
 | Fix | Oslo ticket | Introduced | Files | Commits | Retire when |
 |-----|-------------|------------|-------|---------|-------------|
-| Encryption key preserved on database rename | ANDROSDK-2194 | 1.13.1 | `configuration/internal/migration/Migration301.kt`, `configuration/internal/DatabaseEncryptionPasswordManager.kt`, `configuration/internal/DatabaseConfigurationMigration.kt` (+ `Migration301IntegrationShould.kt`, `DatabaseConfigurationMigrationIntegrationShould.kt`) | `f2e617606a`, `3ca4b47125` | Oslo copies the encryption password when Migration301 renames an encrypted database (not in `1.15.0`) |
-| Follow the SQLite ALTER TABLE caveats | ANDROSDK-1871 | 1.10.1 | `core/src/main/assets/migrations/164.sql` | `16080ff19b` | Oslo rewrites `164.sql` without `ALTER TABLE ... RENAME` of a referenced table (not in `1.15.0`) |
-| Offline-first search keeps local results | ANDROAPP-7646 | — | `trackedentity/search/TrackedEntityInstanceQueryDataFetcher.kt` | `34c6efc4cd` | Oslo makes the online query status lookup null-safe. Oslo merged the rest of this fix in `1.14.1` (`58ef16e3fe`) and reverted that part in `1.15.0` (`2f194a328b`), so online failures reach the app again; capture app 3.5.0 shows them as error rows. Still `!!` in `1.15.0` |
+| Encryption key preserved on database rename | ANDROSDK-2194 | 1.13.1 | `configuration/internal/migration/Migration301.kt`, `configuration/internal/DatabaseEncryptionPasswordManager.kt`, `configuration/internal/DatabaseConfigurationMigration.kt` (+ `Migration301IntegrationShould.kt`, `DatabaseConfigurationMigrationIntegrationShould.kt`) | `f2e617606a`, `3ca4b47125` | Oslo copies the encryption password when Migration301 renames an encrypted database (not in `1.15.1`) |
+| Follow the SQLite ALTER TABLE caveats | ANDROSDK-1871 | 1.10.1 | `core/src/main/assets/migrations/164.sql` | `16080ff19b` | Oslo rewrites `164.sql` without `ALTER TABLE ... RENAME` of a referenced table (not in `1.15.1`) |
+| Offline-first search keeps local results | ANDROAPP-7646 | — | `trackedentity/search/TrackedEntityInstanceQueryDataFetcher.kt` | `34c6efc4cd` | Oslo makes the online query status lookup null-safe. Oslo merged the rest of this fix in `1.14.1` (`58ef16e3fe`) and reverted that part in `1.15.0` (`2f194a328b`), so online failures reach the app again; capture app 3.5.0 shows them as error rows. Still `!!` in `1.15.1` |
 
 Paths are relative to `core/src/main/java/org/hisp/dhis/android/core/` unless
 they start with `core/`.
