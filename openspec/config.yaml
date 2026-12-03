@@ -42,6 +42,8 @@ context: |
       `// EyeSeeTea customization - <Title>`.
     - Upgrades from Oslo are modeled as changes named `upgrade-to-<version>`; they
       preserve every active spec at the requirements level.
+      Trivial Oslo patch upgrades (no customization conflict, no spec change)
+      skip the change (see eyeseetea-docs/upgrade/upgrade-plan.md, Phase 1).
     - Agent guidance for the fork lives in `AGENTS-eyeseetea.md`; merge rules in
       `eyeseetea-docs/upgrade/conflict-rules.md`.
 
